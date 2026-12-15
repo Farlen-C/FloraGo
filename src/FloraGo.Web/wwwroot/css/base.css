@@ -1,0 +1,43 @@
+﻿body {
+    background: var(--fg-color-fondo);
+    color: var(--fg-color-texto);
+    font-family: var(--fg-fuente-texto);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--fg-fuente-titulo);
+    color: var(--fg-gris-carbon);
+}
+
+h1 {
+    font-weight: 600;
+    font-size: clamp(1.75rem, 1.5rem + 1vw, 2rem);
+}
+/* 28–32 px */
+h2 {
+    font-weight: 500;
+    font-size: clamp(1.25rem, 1.2rem + .3vw, 1.375rem);
+}
+/* 20–22 px */
+
+/* Enlaces de texto: rosa intenso, semibold y subrayado */
+a:not([class]) {
+    color: var(--fg-color-accion);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+/* Precios: Inter SemiBold, p. ej. ₡12 500 */
+.fg-precio {
+    font-family: var(--fg-fuente-texto);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Accesibilidad (WCAG 2.2 AA): foco siempre visible */
+:focus-visible {
+    outline: 3px solid var(--fg-verde-bosque);
+    outline-offset: 2px;
+}

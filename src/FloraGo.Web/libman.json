@@ -1,0 +1,33 @@
+﻿{
+  "version": "3.0",
+  "defaultProvider": "jsdelivr",
+  "libraries": [
+    {
+      "library": "bootstrap-icons@1.13.2",
+      "destination": "wwwroot/lib/bootstrap-icons/",
+      "files": [
+        "font/bootstrap-icons.min.css",
+        "font/fonts/bootstrap-icons.woff2",
+        "font/fonts/bootstrap-icons.woff"
+      ]
+    },
+    {
+      "library": "@fontsource/inter@5.2.8",
+      "destination": "wwwroot/lib/fonts/inter/",
+      "files": [
+        "files/inter-latin-400-normal.woff2",
+        "files/inter-latin-600-normal.woff2",
+        "files/inter-latin-ext-400-normal.woff2",
+        "files/inter-latin-ext-600-normal.woff2"
+      ]
+    },
+    {
+      "library": "@fontsource/poppins@5.3.1",
+      "destination": "wwwroot/lib/fonts/poppins/",
+      "files": [
+        "files/poppins-latin-500-normal.woff2",
+        "files/poppins-latin-600-normal.woff2"
+      ]
+    }
+  ]
+}

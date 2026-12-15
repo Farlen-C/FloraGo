@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FloraGo.Datos/FloraGo.Datos.csproj" />
+    <Project Path="src/FloraGo.Modelos/FloraGo.Modelos.csproj" />
+    <Project Path="src/FloraGo.Negocio/FloraGo.Negocio.csproj" />
+    <Project Path="src/FloraGo.Web/FloraGo.Web.csproj" />
+  </Folder>
+</Solution>
