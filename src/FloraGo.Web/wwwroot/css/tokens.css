@@ -1,0 +1,39 @@
+﻿:root {
+    /* Paleta oficial (DN01, 4.5.2) */
+    --fg-verde-bosque: #2E6B4F; /* primario: encabezados, navegación, botones principales */
+    --fg-rosa-intenso: #B5405F; /* acento: enlaces y llamadas a la acción */
+    --fg-rosa-flor: #E8708C; /* decorativo: logo, ilustraciones (no para texto pequeño) */
+    --fg-crema: #FFF6EC; /* fondo del sitio público */
+    --fg-amarillo-polen: #F2B544; /* advertencia: alertas de existencias bajas */
+    --fg-verde-hoja: #7FB069; /* éxito: pedido entregado, traslado confirmado */
+    --fg-gris-carbon: #2B2B2B; /* texto principal */
+    /* Neutros derivados (se ajustan al revisar contra el Figma) */
+    --fg-blanco: #FFFFFF;
+    --fg-borde: #E6DCCF;
+    --fg-texto-suave: #6B6560;
+    /* Roles: las clases usan estos nombres, no los colores directos */
+    --fg-color-primario: var(--fg-verde-bosque);
+    --fg-color-accion: var(--fg-rosa-intenso);
+    --fg-color-fondo: var(--fg-crema);
+    --fg-color-texto: var(--fg-gris-carbon);
+    --fg-color-exito: var(--fg-verde-hoja);
+    --fg-color-alerta: var(--fg-amarillo-polen);
+    /* Tipografía (DN01, 3.3.2) */
+    --fg-fuente-titulo: "Poppins", system-ui, sans-serif;
+    --fg-fuente-texto: "Inter", system-ui, sans-serif;
+    /* Forma */
+    --fg-radio-sm: 8px;
+    --fg-radio-md: 12px;
+    --fg-radio-lg: 16px;
+    --fg-radio-pill: 999px;
+    --fg-sombra-sm: 0 1px 2px rgba(43,43,43,.06);
+    /* Variables de Bootstrap redefinidas con nuestra paleta */
+    --bs-body-font-family: var(--fg-fuente-texto);
+    --bs-body-color: var(--fg-gris-carbon);
+    --bs-body-bg: var(--fg-crema);
+    --bs-primary: var(--fg-verde-bosque);
+    --bs-primary-rgb: 46, 107, 79;
+    --bs-link-color: var(--fg-rosa-intenso);
+    --bs-link-hover-color: #962F4B;
+    --bs-border-color: var(--fg-borde);
+}
