@@ -1,7 +1,54 @@
-﻿@{ ViewData["Title"] = "Catálogo"; }
-<h1>Flores frescas cerca de ti</h1>
-<h2>Explore el catálogo sin crear una cuenta</h2>
-<p>Texto en Inter. <a href="#">Enlace de ejemplo</a></p>
-<p class="fg-precio">₡12 500</p>
-<p><i class="bi bi-geo-alt" style="color:var(--fg-verde-bosque);font-size:24px"></i> Ícono outline</p>
-<button class="btn" style="background:var(--fg-rosa-intenso);color:#fff">Continuar como invitado</button>
+﻿@model CatalogoViewModel
+@{
+    ViewData["Title"] = "Catálogo";
+    ViewData["NavActivo"] = "catalogo";
+    var categorias = new[] { "Todos" }.Concat(Model.Categorias);
+}
+
+<section class="fg-pagina">
+    <h1 class="fg-titulo-pagina">Flores frescas cerca de ti</h1>
+    <p class="fg-subtitulo">Explore el catálogo sin crear una cuenta</p>
+
+    <form method="get" asp-controller="Catalogo" asp-action="Index" role="search" class="fg-buscador">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <label for="buscar" class="visually-hidden">Buscar productos</label>
+        <input id="buscar" name="q" type="search" value="@Model.Busqueda"
+               placeholder="Buscar ramos, flores, plantas..." autocomplete="off" />
+        @if (Model.CategoriaActiva != "Todos")
+        {
+            <input type="hidden" name="categoria" value="@Model.CategoriaActiva" />
+        }
+    </form>
+
+    <nav class="fg-chips" aria-label="Categorías">
+        @foreach (var cat in categorias)
+        {
+            var activa = cat == Model.CategoriaActiva;
+            <a asp-action="Index" asp-route-categoria="@cat" asp-route-q="@Model.Busqueda"
+               class="fg-chip @(activa ? "fg-chip--activo" : "")"
+               aria-current="@(activa ? "true" : null)">@cat</a>
+        }
+    </nav>
+
+    <p class="fg-disponibilidad">
+        <i class="bi bi-geo-alt" aria-hidden="true"></i>
+        Disponibilidad en:
+        <a asp-controller="PuntosVenta" asp-action="Index" class="fg-enlace-acento">
+            Punto @Model.PuntoActual <i class="bi bi-caret-down-fill" aria-hidden="true"></i>
+        </a>
+    </p>
+
+    @if (Model.Productos.Count == 0)
+    {
+        <p class="fg-vacio">No encontramos productos con ese filtro.</p>
+    }
+    else
+    {
+        <ul class="fg-grid-productos">
+            @foreach (var producto in Model.Productos)
+            {
+                <li><partial name="_ProductoCard" model="producto" /></li>
+            }
+        </ul>
+    }
+</section>

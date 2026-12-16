@@ -1,0 +1,102 @@
+﻿/* Columna tipo app (como el prototipo móvil), centrada en pantallas grandes */
+body {
+    background: #F3E9DC;
+}
+
+.fg-app {
+    position: relative;
+    max-width: 480px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding-bottom: 72px;
+    background: var(--fg-color-fondo);
+}
+
+@media (min-width: 576px) {
+    .fg-app {
+        box-shadow: 0 0 0 1px var(--fg-borde);
+    }
+}
+
+/* Cabecera */
+.fg-cabecera {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    background: var(--fg-color-fondo);
+    border-bottom: 1px solid var(--fg-borde);
+}
+
+.fg-cabecera__logo img {
+    display: block;
+    height: 32px;
+    width: auto;
+}
+
+.fg-cabecera__acciones {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Navegación inferior */
+.fg-nav-inferior {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    width: 100%;
+    max-width: 480px;
+    padding-bottom: env(safe-area-inset-bottom);
+    background: #fff;
+    border-top: 1px solid var(--fg-borde);
+}
+
+.fg-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 8px 4px 10px;
+    color: var(--fg-texto-suave);
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+    .fg-nav-item i {
+        font-size: 1.375rem;
+        line-height: 1;
+    }
+
+    .fg-nav-item:hover {
+        color: var(--fg-color-primario);
+    }
+
+.fg-nav-item--activo {
+    color: var(--fg-color-primario);
+    font-weight: 600;
+}
+
+/* Contenido de página */
+.fg-pagina {
+    padding: 16px;
+}
+
+.fg-titulo-pagina {
+    margin: 0;
+    font-size: 1.375rem;
+}
+
+.fg-subtitulo {
+    margin: 2px 0 16px;
+    font-size: 0.875rem;
+    color: var(--fg-texto-suave);
+}

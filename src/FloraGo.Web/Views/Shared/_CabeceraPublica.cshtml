@@ -1,0 +1,18 @@
+﻿<header class="fg-cabecera">
+    <a asp-controller="Catalogo" asp-action="Index" class="fg-cabecera__logo" aria-label="FloraGo, ir al catálogo">
+        <img src="~/img/logo-floraGo.svg" alt="FloraGo" />
+    </a>
+    <div class="fg-cabecera__acciones">
+        <a asp-controller="Catalogo" asp-action="Index" asp-fragment="buscar" class="fg-icono-boton" aria-label="Buscar">
+            <i class="bi bi-search" aria-hidden="true"></i>
+        </a>
+        <a asp-controller="Acceso" asp-action="Index" class="fg-icono-boton" aria-label="Iniciar sesión">
+            <i class="bi bi-person" aria-hidden="true"></i>
+        </a>
+        @* El 3 es fijo (demo). Más adelante sale de la cantidad real del carrito. *@
+        <a asp-controller="Carrito" asp-action="Index" class="fg-icono-boton fg-icono-boton--primario" aria-label="Carrito, 3 artículos">
+            <i class="bi bi-cart2" aria-hidden="true"></i>
+            <span class="fg-insignia">3</span>
+        </a>
+    </div>
+</header>

@@ -1,0 +1,18 @@
+﻿@{
+    var activo = ViewData["NavActivo"] as string ?? "";
+    string Clase(string id) => activo == id ? "fg-nav-item fg-nav-item--activo" : "fg-nav-item";
+}
+<nav class="fg-nav-inferior" aria-label="Navegación principal">
+    <a asp-controller="Catalogo" asp-action="Index" class="@Clase("inicio")">
+        <i class="bi bi-house" aria-hidden="true"></i><span>Inicio</span>
+    </a>
+    <a asp-controller="Catalogo" asp-action="Index" class="@Clase("catalogo")" aria-current="@(activo == "catalogo" ? "page" : null)">
+        <i class="bi bi-flower2" aria-hidden="true"></i><span>Catálogo</span>
+    </a>
+    <a asp-controller="PuntosVenta" asp-action="Index" class="@Clase("puntos")">
+        <i class="bi bi-geo-alt" aria-hidden="true"></i><span>Puntos</span>
+    </a>
+    <a asp-controller="Pedido" asp-action="Estado" class="@Clase("pedido")">
+        <i class="bi bi-bag-check" aria-hidden="true"></i><span>Mi pedido</span>
+    </a>
+</nav>
