@@ -1,9 +1,14 @@
+using FloraGo.Web.Infraestructura;
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddFloraGoServicios();
+
 builder.Services.AddRouting(opciones => opciones.LowercaseUrls = true);
 
-// Fase 1: aquí se registrarán los servicios de demostración de FloraGo.Negocio.
+// Fase 1: aquí se registran los servicios de demostración de FloraGo.Negocio.
 
 var app = builder.Build();
 

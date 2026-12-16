@@ -1,0 +1,12 @@
+﻿@model ProductoCardViewModel
+
+<article class="fg-producto">
+    <div class="fg-producto__imagen" aria-hidden="true">
+        <i class="bi bi-flower2"></i>
+    </div>
+    <div class="fg-producto__cuerpo">
+        <h3 class="fg-producto__nombre">@Model.Nombre</h3>
+        <p class="fg-precio">@Model.PrecioTexto</p>
+        <p class="fg-producto__stock @(Model.PocasUnidades ? "fg-producto__stock--poco" : "")">@Model.DisponibilidadTexto</p>
+    </div>
+</article>
